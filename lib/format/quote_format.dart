@@ -6,7 +6,7 @@ import '../widget_sync/widget_payload.dart';
 final _formats = <int, NumberFormat>{};
 
 NumberFormat _format(int decimals) =>
-    _formats.putIfAbsent(decimals, () => NumberFormat('#,##0.${'0' * decimals}', 'de_DE'));
+    _formats.putIfAbsent(decimals, () => NumberFormat(decimals == 0 ? '#,##0' : '#,##0.${'0' * decimals}', 'de_DE'));
 
 /// Nachkommastellen abhängig von der Größe des Kurses (kleine Krypto-Kurse brauchen mehr).
 int decimalsFor(double reference) {
@@ -17,6 +17,23 @@ int decimalsFor(double reference) {
 }
 
 String formatPrice(double value) => _format(decimalsFor(value)).format(value);
+
+const _compactSteps = [(1e12, 'Bio.'), (1e9, 'Mrd.'), (1e6, 'Mio.'), (1e3, 'Tsd.')];
+
+/// Große Mengen (Volumen, Umsatz) kurz: `162,2 Mio.`; unter 1.000 ganzzahlig.
+String formatCompact(double value) {
+  final a = value.abs();
+  for (final (i, (size, unit)) in _compactSteps.indexed) {
+    // Rundet z. B. 999.960 auf „1.000,0 Tsd.“ – dann eine Stufe höher anzeigen.
+    final rounded = double.parse((a / size).toStringAsFixed(1));
+    if (rounded >= 1000 && i > 0) {
+      final (bigger, biggerUnit) = _compactSteps[i - 1];
+      return '${_format(1).format(value / bigger)} $biggerUnit';
+    }
+    if (a >= size) return '${_format(1).format(value / size)} $unit';
+  }
+  return _format(0).format(value);
+}
 
 String _signed(double value, int decimals, [String suffix = '']) {
   final text = _format(decimals).format(value.abs());

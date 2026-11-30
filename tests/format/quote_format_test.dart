@@ -55,4 +55,18 @@ void main() {
       expect(effectiveChangeMode(override: null, global: ChangeMode.amount), ChangeMode.amount);
     });
   });
+
+  group('Volumen kompakt', () {
+    test('kleine Werte ganzzahlig mit Tausenderpunkt', () {
+      expect(formatCompact(950), '950');
+      expect(formatCompact(0), '0');
+    });
+    test('Tsd., Mio., Mrd., Bio. mit einer Nachkommastelle', () {
+      expect(formatCompact(12345), '12,3 Tsd.');
+      expect(formatCompact(162249600), '162,2 Mio.');
+      expect(formatCompact(29.25e9), '29,3 Mrd.');
+      expect(formatCompact(1.5e12), '1,5 Bio.');
+    });
+    test('Rundung auf die nächste Stufe', () => expect(formatCompact(999960), '1,0 Mio.'));
+  });
 }

@@ -1,6 +1,6 @@
 import 'chart_range.dart';
 
-enum ChartTool { ma20, ma50, ma200, ema20, bollinger, crosses, rsi }
+enum ChartTool { ma20, ma50, ma200, ema20, bollinger, crosses, rsi, volume, obv, vwap, volumeProfile }
 
 enum CrossPair { ma20ma50, ma50ma200 }
 
@@ -12,6 +12,10 @@ String chartToolLabel(ChartTool t) => switch (t) {
   ChartTool.bollinger => 'Bollinger',
   ChartTool.crosses => 'Golden/Death Cross',
   ChartTool.rsi => 'RSI 14',
+  ChartTool.volume => 'Volumen',
+  ChartTool.obv => 'OBV',
+  ChartTool.vwap => 'VWAP',
+  ChartTool.volumeProfile => 'Volume Profile',
 };
 
 String crossPairLabel(CrossPair p) => switch (p) {

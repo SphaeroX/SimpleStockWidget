@@ -29,6 +29,27 @@ void main() {
     expect(h.currency, 'GBP');
   });
 
+  test('liest Hoch, Tief und Volumen mit', () {
+    final h = parseYahooHistory(fixture('yahoo_history_nvda_1d.json'));
+    final p = h.points.first;
+    expect(p.volume, 162249600);
+    expect(p.high, greaterThanOrEqualTo(p.close));
+    expect(p.low, lessThanOrEqualTo(p.close));
+  });
+
+  test('Hoch/Tief in Pence normalisiert, fehlendes Volumen bleibt null', () {
+    const body =
+        '{"chart":{"result":[{"meta":{"symbol":"VOD.L","currency":"GBp"},"timestamp":[100,200],'
+        '"indicators":{"quote":[{"close":[101.0,103.0],"high":[102.0,104.0],"low":[100.0,null],"volume":[5000,null]}]}}],'
+        '"error":null}}';
+    final h = parseYahooHistory(body);
+    expect(h.points[0].high, 1.02);
+    expect(h.points[0].low, 1.0);
+    expect(h.points[0].volume, 5000);
+    expect(h.points[1].low, isNull);
+    expect(h.points[1].volume, isNull);
+  });
+
   test('Provider ruft period1/period2/interval ab', () async {
     late Uri called;
     final p = YahooQuoteProvider(

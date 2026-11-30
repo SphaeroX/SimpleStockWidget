@@ -46,4 +46,55 @@ void main() {
   test('Berührung ohne Durchkreuzen zählt nicht', () {
     expect(crosses(<double?>[1, 2, 1], <double?>[2, 2, 2]), isEmpty);
   });
+
+  group('Volumen', () {
+    test('relatives Volumen = Volumen / Ø der letzten n Perioden (inkl. aktueller)', () {
+      final r = relativeVolume([1, 1, 1, 1, 4], period: 4);
+      expect(r.take(3), [null, null, null]);
+      expect(r[3], 1);
+      expect(r[4], closeTo(4 / 1.75, 1e-12));
+    });
+    test('relatives Volumen bei Ø 0 → null', () => expect(relativeVolume([0, 0, 0], period: 2).last, isNull));
+
+    test('Ausreißer: Indizes mit RVOL ≥ Schwelle', () {
+      expect(highVolumeIndices([null, 1.0, 2.5, 1.9, 2.0], threshold: 2), [2, 4]);
+    });
+
+    test('OBV: Volumen an steigenden Tagen addieren, an fallenden abziehen, gleich = unverändert', () {
+      expect(obv([10, 11, 11, 10, 12], [100, 200, 300, 400, 500]), [0, 200, 200, -200, 300]);
+    });
+
+    test('VWAP: kumulierter volumengewichteter typischer Preis ab Index 0', () {
+      final v = vwap([10, 20, 30], [1, 1, 2]);
+      expect(v, [10, 15, 22.5]);
+      expect(vwap([10, 20], [0, 2]), [null, 20]);
+    });
+
+    test('typischer Preis = (Hoch + Tief + Schluss) / 3', () => expect(typicalPrice(12, 6, 9), 9));
+
+    group('Volume Profile', () {
+      test('Volumen nach Preisstufen, Point of Control und Value Area (70 %)', () {
+        final p = volumeProfile([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [10, 25, 50, 15, 0], bins: 4)!;
+        expect(p.min, 1);
+        expect(p.max, 5);
+        expect(p.volumes, [10, 25, 50, 15]);
+        expect(p.poc, 2);
+        expect((p.valueAreaLow, p.valueAreaHigh), (1, 2));
+        expect(p.binLow(2), 3);
+        expect(p.binHigh(2), 4);
+      });
+
+      test('Volumen einer Kerze wird anteilig über ihre Spanne verteilt', () {
+        final p = volumeProfile([0, 10], [10, 10], [10, 0], bins: 5)!;
+        for (final v in p.volumes) {
+          expect(v, closeTo(2, 1e-9));
+        }
+      });
+
+      test('ohne Volumen → null', () {
+        expect(volumeProfile([1, 2], [1, 2], [0, 0]), isNull);
+        expect(volumeProfile([], [], []), isNull);
+      });
+    });
+  });
 }

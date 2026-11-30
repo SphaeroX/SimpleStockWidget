@@ -87,8 +87,8 @@ Future<Quote> fetchYahooChartQuote(http.Client client, String symbol, {DateTime?
   }
 }
 
-/// Parst den Kursverlauf (`timestamp` + `indicators.quote[0].close`); Lücken werden übersprungen,
-/// Unterwährungen (GBp …) in die Hauptwährung umgerechnet.
+/// Parst den Kursverlauf (`timestamp` + `indicators.quote[0]` mit close/high/low/volume); Perioden ohne
+/// Schlusskurs werden übersprungen, Unterwährungen (GBp …) in die Hauptwährung umgerechnet.
 PriceHistory parseYahooHistory(String body) {
   try {
     final json = jsonDecode(body) as Map<String, dynamic>;
@@ -99,11 +99,23 @@ PriceHistory parseYahooHistory(String body) {
     final rawCurrency = meta['currency'] as String;
     final factor = normalizedCurrencyCode(rawCurrency) == rawCurrency ? 1.0 : 0.01;
     final times = (r['timestamp'] as List?) ?? const [];
-    final closes = ((r['indicators'] as Map<String, dynamic>)['quote'] as List).first['close'] as List? ?? const [];
+    final quote = ((r['indicators'] as Map<String, dynamic>)['quote'] as List).first as Map<String, dynamic>;
+    final closes = quote['close'] as List? ?? const [];
+    double? at(String key, int i, double f) {
+      final list = quote[key] as List?;
+      return list != null && i < list.length && list[i] is num ? (list[i] as num) * f : null;
+    }
+
     final points = <PricePoint>[
       for (var i = 0; i < times.length && i < closes.length; i++)
         if (closes[i] case final num c)
-          PricePoint(DateTime.fromMillisecondsSinceEpoch((times[i] as num).toInt() * 1000, isUtc: true), c * factor),
+          PricePoint(
+            DateTime.fromMillisecondsSinceEpoch((times[i] as num).toInt() * 1000, isUtc: true),
+            c * factor,
+            high: at('high', i, factor),
+            low: at('low', i, factor),
+            volume: at('volume', i, 1),
+          ),
     ];
     return PriceHistory(
       symbol: meta['symbol'] as String,

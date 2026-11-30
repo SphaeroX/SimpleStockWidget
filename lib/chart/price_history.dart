@@ -10,9 +10,16 @@ enum HistoryInterval {
 }
 
 class PricePoint {
-  const PricePoint(this.time, this.close);
+  const PricePoint(this.time, this.close, {this.high, this.low, this.volume});
   final DateTime time;
   final double close;
+
+  /// Hoch/Tief der Periode; `null`, wenn die Quelle sie nicht liefert.
+  final double? high;
+  final double? low;
+
+  /// Gehandelte Stückzahl der Periode; `null` oder 0 bei Devisen und manchen Indizes.
+  final double? volume;
 }
 
 class PriceHistory {

@@ -41,4 +41,11 @@ void main() {
     expect(chartToolLabel(ChartTool.crosses), 'Golden/Death Cross');
     expect(crossPairLabel(CrossPair.ma20ma50), 'MA20 / MA50');
   });
+
+  test('Beschriftungen der Volumen-Werkzeuge', () {
+    expect(chartToolLabel(ChartTool.volume), 'Volumen');
+    expect(chartToolLabel(ChartTool.obv), 'OBV');
+    expect(chartToolLabel(ChartTool.vwap), 'VWAP');
+    expect(chartToolLabel(ChartTool.volumeProfile), 'Volume Profile');
+  });
 }
