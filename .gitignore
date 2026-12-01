@@ -54,3 +54,6 @@ Thumbs.db
 # --- Lokale Agent-Dateien ---
 CLAUDE.local.md
 .claude/settings.local.json
+
+# /brag video workspace (final video lives in website/assets/)
+brag-output*/

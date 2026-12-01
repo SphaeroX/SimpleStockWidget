@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimpleStockWidget: your watchlist on the home screen</title>
+  <meta name="description" content="A clean Android home-screen widget for stocks, ETFs, indices and crypto. Price and day change at a glance, reload in the corner, a full chart with volume tools one tap away.">
+  <meta property="og:title" content="SimpleStockWidget">
+  <meta property="og:description" content="Your watchlist on the home screen. Stocks, ETFs, indices and crypto in one clean Android widget.">
+  <meta property="og:image" content="https://sphaerox.github.io/SimpleStockWidget/assets/brag.jpg">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><img class="brand-mark" src="assets/logo.svg" alt="">SimpleStockWidget</a>
+      <div class="nav-links">
+        <a href="#video">Video</a>
+        <a href="#features">Features</a>
+        <a href="#chart">Chart</a>
+        <a href="https://github.com/SphaeroX/SimpleStockWidget">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/SphaeroX/SimpleStockWidget/releases/latest">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Android widget · Stocks · ETFs · Indices · Crypto</span>
+        <h1>Your watchlist.<br><span class="soft">On your home screen.</span></h1>
+        <p class="lede">Price and day change at a glance, a reload button in the corner, and a full chart one tap away. No app to open, no ads, no account.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/SphaeroX/SimpleStockWidget/releases/latest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+            Download APK
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/SphaeroX/SimpleStockWidget">View source on GitHub</a>
+        </div>
+        <p class="fineprint">Free · Android 7+ · Sideload install · App UI in German</p>
+      </div>
+
+      <div class="homescreen" aria-label="Interactive demo of the widget">
+        <span class="demo-tag">Live demo · sample data</span>
+        <div class="widget" data-widget>
+          <div class="widget-head">
+            <span>Letzter Abruf: –</span>
+            <button class="reload" type="button" aria-label="Reload">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.58 -7.99,8s3.57,8 7.99,8c3.73,0 6.84,-2.55 7.73,-6h-2.08c-0.82,2.33 -3.04,4 -5.65,4 -3.31,0 -6,-2.69 -6,-6s2.69,-6 6,-6c1.66,0 3.14,0.69 4.22,1.78L13,11h7V4l-2.35,2.35z"/></svg>
+            </button>
+          </div>
+          <div class="widget-cols"></div>
+        </div>
+        <div class="apps" aria-hidden="true">
+          <div class="app"></div><div class="app"></div><div class="app"></div><div class="app"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="video">
+    <div class="wrap">
+      <span class="kicker">See it in 20 seconds</span>
+      <h2>From watchlist to widget.</h2>
+      <p class="section-lede">Pick your symbols, name them the way you think about them, and the widget keeps itself up to date.</p>
+      <div class="video-frame">
+        <video src="assets/brag.mp4" poster="assets/brag.jpg" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <span class="kicker">Features</span>
+      <h2>Small widget. Thought through.</h2>
+      <p class="section-lede">Everything is computed in the app and handed to the widget ready to draw, so the widget stays fast and readable.</p>
+      <div class="features">
+        <article class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M7 10h4M7 14h4M14 10h3M14 14h3"/></svg></div>
+          <h3>The widget</h3>
+          <ul>
+            <li>Name · price · day change in green or red</li>
+            <li>One, two or three columns, depending on its size</li>
+            <li>Reload in the corner, refreshes in the background</li>
+            <li>Sort: manual, A–Z, gainers or losers first</li>
+            <li>Follows light and dark mode</li>
+            <li>Notices for closed markets, stale data and errors</li>
+          </ul>
+        </article>
+        <article class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div>
+          <h3>Your watchlist</h3>
+          <ul>
+            <li>Search by name or ticker</li>
+            <li>Custom names: <em>msci world</em> instead of IWDA.L</li>
+            <li>Currency EUR, USD, GBP, CHF or original, also per entry</li>
+            <li>Change as percent, amount or both</li>
+            <li>Auto-refresh every 15, 30 or 60 minutes</li>
+          </ul>
+        </article>
+        <article class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M3 21h18"/></svg></div>
+          <h3>One tap to the chart</h3>
+          <ul>
+            <li>7 days to max, or your own date range</li>
+            <li>MA20/50/200, EMA20, Bollinger Bands, RSI 14</li>
+            <li>Golden and death cross markers</li>
+            <li>Volume, OBV, VWAP and volume profile</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="chart">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Chart view</span>
+        <h2>Tap a row.<br>Read the volume.</h2>
+        <p class="section-lede">Every row in the widget opens its chart. Volume tiles compare the last day with the 20-day average. Unusually heavy days (at least 2× the average) are marked in the price line, and the volume profile shows where most of the trading happened.</p>
+        <ul class="tools">
+          <li>7 T</li><li>30 T</li><li class="on">90 T</li><li>1 J</li><li>Max</li>
+          <li class="on">MA20</li><li>MA50</li><li>MA200</li><li>EMA20</li><li>Bollinger</li>
+          <li>Golden/Death Cross</li><li>RSI 14</li><li class="on">Volumen</li><li class="on">OBV</li><li class="on">VWAP</li><li class="on">Volume Profile</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/chart.png" alt="Chart view of NVDA over 90 days with MA20, VWAP, volume profile, volume panel and OBV" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2>One brain, one thin widget.</h2>
+      <p class="section-lede">The Flutter app holds all the logic and every piece of it is unit-tested. The native widget only draws what it is given.</p>
+      <div class="flow">
+        <div class="step"><b>Fetch</b><p>Quotes and FX rates from Yahoo Finance behind a swappable <code>QuoteProvider</code>.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Format in Dart</b><p>Convert, format, sort and flag stale data, then store a finished payload via <code>home_widget</code>.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Render in Glance</b><p>Kotlin + Jetpack Glance draw rows, header and colors. Reload and tap actions call back into Dart.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <span class="kicker">Install</span>
+      <h2>Up and running in a minute.</h2>
+      <ol class="steps">
+        <li><b>Download the APK</b> from the latest GitHub release. Use the universal build or arm64 for modern phones.</li>
+        <li><b>Open it on your phone</b> and allow installing from this source. Updates install over the old version and keep your settings.</li>
+        <li><b>Add your symbols</b> in the app, then long-press the home screen → Widgets → SimpleStockWidget.</li>
+      </ol>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/SphaeroX/SimpleStockWidget/releases/latest">Download latest release</a>
+        <a class="btn btn-ghost" href="https://github.com/SphaeroX/SimpleStockWidget#readme">Read the README</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>SimpleStockWidget is a personal project, not on the Play Store. Quotes come from Yahoo Finance's unofficial public endpoints and may be delayed. Not affiliated with Yahoo. Not investment advice.</p>
+      <a href="https://github.com/SphaeroX/SimpleStockWidget">github.com/SphaeroX/SimpleStockWidget</a>
+    </div>
+  </footer>
+
+  <script src="widget.js"></script>
+</body>
+</html>
