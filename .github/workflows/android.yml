@@ -89,6 +89,13 @@ jobs:
             echo "create=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # Ein Release mit Debug-Signatur ließe sich nicht über die installierte App aktualisieren.
+      - name: Release-Signatur prüfen
+        if: steps.release.outputs.create == 'true' && env.SSW_KEYSTORE_PATH == ''
+        run: |
+          echo "::error::Kein Release-Schlüssel (Secrets SSW_*). Einmalig scripts/setup-release-signing.ps1 ausführen."
+          exit 1
+
       - uses: actions/upload-artifact@v4
         with:
           name: apks
