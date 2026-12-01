@@ -1,5 +1,11 @@
 # simple_stock_widget
 
+## Chart-Ansicht mit Handelsvolumen
+
+Kennzahlen (Volumen, ggü. Ø20, Umsatz), VWAP, Volume Profile, Volumen-Panel mit Ausreißern (≥ 2× Ø20) und OBV – hier mit NVDA-Testdaten, 90 Tage.
+
+<img src="docs/images/chart_volumen.png" alt="Chart-Ansicht mit Volumen-Werkzeugen" width="360">
+
 A new Flutter project.
 
 ## Getting Started
